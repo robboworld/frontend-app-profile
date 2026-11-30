@@ -16,7 +16,7 @@
   "robbo.header.user.whatsNew": "Что нового",
   "robbo.header.user.signOut": "Выйти",
   "profile.name.full.name": "ФИО",
-  "profile.name.details": "Это ФИО отображается в вашей учетной записи и в сертификатах.",
+  "profile.name.details": "Это ФИО отображается в вашей учётной записи и в сертификатах.",
   "profile.name.empty": "Добавить ФИО",
   "profile.profileavatar.upload-button": "Загрузить фото",
   "profile.certificate.organization.label": "От",
@@ -24,5 +24,8 @@
   "profile.certificates.types.honor": "Сертификат",
   "profile.certificates.types.audit": "Сертификат",
   "robbo.header.studio.label": "Студия",
-  "robbo.header.studio.aria": "Перейти в Студию"
+  "robbo.header.studio.aria": "Перейти в Студию",
+  "profile.country.label": "Местоположение",
+  "profile.country.empty": "Добавить местоположение",
+  "profile.bio.empty": "Добавить короткую биографию"
 }
