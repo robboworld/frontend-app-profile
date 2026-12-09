@@ -9,6 +9,7 @@ import {
   mergeConfig,
   subscribe,
 } from '@edx/frontend-platform';
+import { getLocale } from '@edx/frontend-platform/i18n';
 import {
   AppProvider,
 } from '@edx/frontend-platform/react';
@@ -75,6 +76,8 @@ initRobboErrors({ app: 'profile' });
 
 const rootNode = createRoot(document.getElementById('root'));
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   initYandexMetrika();
   rootNode.render(
     <StrictMode>
