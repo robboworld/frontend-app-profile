@@ -926,6 +926,7 @@ exports[`<ProfilePage /> Renders correctly in various states test country edit w
                           aria-haspopup="listbox"
                           class="robbo-select__trigger"
                           id="country"
+                          role="combobox"
                           type="button"
                         >
                           <span
@@ -1006,6 +1007,7 @@ exports[`<ProfilePage /> Renders correctly in various states test country edit w
                               aria-haspopup="listbox"
                               class="robbo-select__trigger"
                               id="visibilityCountry"
+                              role="combobox"
                               type="button"
                             >
                               <span
@@ -1953,6 +1955,7 @@ exports[`<ProfilePage /> Renders correctly in various states test education edit
                           aria-haspopup="listbox"
                           class="robbo-select__trigger"
                           id="levelOfEducation"
+                          role="combobox"
                           type="button"
                         >
                           <span
@@ -2033,6 +2036,7 @@ exports[`<ProfilePage /> Renders correctly in various states test education edit
                               aria-haspopup="listbox"
                               class="robbo-select__trigger"
                               id="visibilityLevelOfEducation"
+                              role="combobox"
                               type="button"
                             >
                               <span
@@ -2749,6 +2753,7 @@ exports[`<ProfilePage /> Renders correctly in various states test preferreded la
                           aria-haspopup="listbox"
                           class="robbo-select__trigger"
                           id="languageProficiencies"
+                          role="combobox"
                           type="button"
                         >
                           <span
@@ -2829,6 +2834,7 @@ exports[`<ProfilePage /> Renders correctly in various states test preferreded la
                               aria-haspopup="listbox"
                               class="robbo-select__trigger"
                               id="visibilityLanguageProficiencies"
+                              role="combobox"
                               type="button"
                             >
                               <span
@@ -4937,6 +4943,7 @@ exports[`<ProfilePage /> Renders correctly in various states while saving an edi
                               aria-haspopup="listbox"
                               class="robbo-select__trigger"
                               id="visibilityBio"
+                              role="combobox"
                               type="button"
                             >
                               <span
@@ -5780,6 +5787,7 @@ exports[`<ProfilePage /> Renders correctly in various states while saving an edi
                               aria-haspopup="listbox"
                               class="robbo-select__trigger"
                               id="visibilityBio"
+                              role="combobox"
                               type="button"
                             >
                               <span

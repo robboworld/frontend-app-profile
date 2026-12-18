@@ -116,6 +116,7 @@ exports[`<SocialLinks /> calls social links with edit mode bio 1`] = `
                       aria-haspopup="listbox"
                       class="robbo-select__trigger"
                       id="visibilitySocialLinks"
+                      role="combobox"
                       type="button"
                     >
                       <span

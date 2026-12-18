@@ -32,7 +32,9 @@ Visibility.defaultProps = {
 };
 
 const VisibilitySelect = ({ intl, className, ...props }) => {
-  const { value, id, name, onChange } = props;
+  const {
+    value, id, name, onChange,
+  } = props;
   const icon = value === 'private' ? faEyeSlash : faEye;
 
   return (

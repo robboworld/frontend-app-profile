@@ -57,7 +57,7 @@ const initYandexMetrika = () => {
       document.head.appendChild(scriptEl);
     }
   }
-  window.ym = window.ym || function ymShim() { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym = window.ym || function ymShim(...args) { (window.ym.a = window.ym.a || []).push(args); };
   window.ym.l = 1 * new Date();
   window.ym(counterId, 'init', {
     ssr: true,
