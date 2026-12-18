@@ -248,6 +248,8 @@ const RobboSelect = ({
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
         disabled={disabled || readOnly}
+        role="combobox"
+        aria-controls={open ? `${optionIdPrefix}-listbox` : undefined}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-activedescendant={
@@ -266,7 +268,7 @@ const RobboSelect = ({
         <Icon className="robbo-select__arrow" src={ExpandMore} />
       </button>
       {open && (
-        <ul className="robbo-select__menu" role="listbox" aria-labelledby={id}>
+        <ul id={`${optionIdPrefix}-listbox`} className="robbo-select__menu" role="listbox" aria-labelledby={id}>
           {selectableOptions.map((option, index) => {
             const isSelected = option.value === value;
             const isHighlighted = index === highlightedIndex;

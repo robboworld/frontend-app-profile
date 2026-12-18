@@ -57,9 +57,7 @@ class ProfilePage extends React.Component {
     const accountBaseUrl = context.config.ACCOUNT_SETTINGS_URL;
     this.state = {
       viewMyRecordsUrl: credentialsBaseUrl ? `${credentialsBaseUrl}/records` : null,
-      accountSettingsUrl: accountBaseUrl
-        ? (accountBaseUrl.endsWith('/') ? accountBaseUrl : `${accountBaseUrl}/`)
-        : null,
+      accountSettingsUrl: accountBaseUrl ? `${accountBaseUrl.replace(/\/$/, '')}/` : null,
     };
 
     this.handleSaveProfilePhoto = this.handleSaveProfilePhoto.bind(this);

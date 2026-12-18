@@ -47,10 +47,6 @@ class ProfileAvatar extends React.Component {
     }
   }
 
-  closePhotoMenu() {
-    this.setState({ isPhotoMenuOpen: false });
-  }
-
   onClickUpload() {
     this.closePhotoMenu();
     this.fileInput.current.click();
@@ -71,6 +67,10 @@ class ProfileAvatar extends React.Component {
     }
     this.props.onSave(new FormData(this.form.current));
     this.form.current.reset();
+  }
+
+  closePhotoMenu() {
+    this.setState({ isPhotoMenuOpen: false });
   }
 
   renderPending() {
