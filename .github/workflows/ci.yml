@@ -14,14 +14,14 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
 
 jobs:
   tests:
     runs-on: ubuntu-latest
     env:
-      UPLOAD_CODECOV: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/master' || secrets.CODECOV_TOKEN != '' }}
+      UPLOAD_CODECOV: ${{ github.event_name != 'pull_request' && secrets.CODECOV_TOKEN != '' }}
     strategy:
       matrix:
         npm-test:
@@ -35,13 +35,12 @@ jobs:
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version-file: '.nvmrc'
-        cache: npm
-    - run: make requirements
+    - uses: robboworld/openedx-platform/.github/actions/npm-ci@c941483fd883c2084c71d26082f481c68d20b206
     - run: make test NPM_TESTS=build
     - run: make test NPM_TESTS=${{ matrix.npm-test }}
-    - name: Skip Codecov upload without a token
+    - name: Keep coverage locally for PRs or missing tokens
       if: matrix.npm-test == 'test' && env.UPLOAD_CODECOV != 'true'
-      run: echo '::notice::CODECOV_TOKEN is not configured. Keeping coverage in GitHub Actions.'
+      run: echo '::notice::Keeping coverage in GitHub Actions.'
     - name: Archive code coverage results
       if: matrix.npm-test == 'test' && env.UPLOAD_CODECOV != 'true'
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -55,3 +54,11 @@ jobs:
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         fail_ci_if_error: true
+
+  required:
+    name: ROBBO MFE
+    needs: tests
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.tests.result }}" = success
