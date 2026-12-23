@@ -35,7 +35,15 @@ jobs:
     - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
       with:
         node-version-file: '.nvmrc'
-    - uses: robboworld/openedx-platform/.github/actions/npm-ci@c941483fd883c2084c71d26082f481c68d20b206
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: robboworld/openedx-platform
+        ref: c941483fd883c2084c71d26082f481c68d20b206
+        path: .ci-platform
+        sparse-checkout: /.github/actions/npm-ci/
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+    - uses: ./.ci-platform/.github/actions/npm-ci
     - run: make test NPM_TESTS=build
     - run: make test NPM_TESTS=${{ matrix.npm-test }}
     - name: Keep coverage locally for PRs or missing tokens
